@@ -12,7 +12,7 @@ public interface Searchable {
      *
      * @param suggestion The suggestion
      */
-    void setSuggestion(@Nullable String suggestion);
+    void setSearchSuggestion(@Nullable String suggestion);
 
     /**
      * Enable search

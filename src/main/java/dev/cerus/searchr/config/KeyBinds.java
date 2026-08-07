@@ -1,6 +1,6 @@
 package dev.cerus.searchr.config;
 
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import org.lwjgl.glfw.GLFW;
 
 /**
@@ -19,7 +19,7 @@ public final class KeyBinds {
     }
 
     public static void register() {
-        KeyBindingHelper.registerKeyBinding(ACTIVATE);
+        KeyMappingHelper.registerKeyMapping(ACTIVATE);
     }
 
 }

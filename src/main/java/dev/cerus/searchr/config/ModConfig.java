@@ -24,13 +24,13 @@ public class ModConfig implements ConfigData {
 
         @ConfigEntry.ColorPicker
         @ConfigEntry.Gui.Tooltip
-        public int colorPlaceholder = net.minecraft.util.Colors.GRAY & 0xFFFFFF;
+        public int colorPlaceholder = net.minecraft.util.CommonColors.GRAY & 0xFFFFFF;
         @ConfigEntry.ColorPicker
         @ConfigEntry.Gui.Tooltip
-        public int colorNotFoundPrefix = net.minecraft.util.Colors.LIGHT_GRAY & 0xFFFFFF;
+        public int colorNotFoundPrefix = net.minecraft.util.CommonColors.LIGHT_GRAY & 0xFFFFFF;
         @ConfigEntry.ColorPicker
         @ConfigEntry.Gui.Tooltip
-        public int colorNotFoundSuffix = net.minecraft.util.Colors.RED & 0xFFFFFF;
+        public int colorNotFoundSuffix = net.minecraft.util.CommonColors.RED & 0xFFFFFF;
         @ConfigEntry.ColorPicker
         @ConfigEntry.Gui.Tooltip
         public int colorSearch = 0xEDDA5C;

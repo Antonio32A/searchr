@@ -1,9 +1,9 @@
 package dev.cerus.searchr.search;
 
 import java.util.List;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.hud.ChatHud;
-import net.minecraft.util.collection.ArrayListDeque;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.ChatComponent;
+import net.minecraft.util.ArrayListDeque;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -11,21 +11,21 @@ import org.jetbrains.annotations.Nullable;
  */
 public class SimpleHistorySearch implements HistorySearch {
 
-    private final MinecraftClient client;
+    private final Minecraft client;
 
-    public SimpleHistorySearch(final MinecraftClient client) {
+    public SimpleHistorySearch(final Minecraft client) {
         this.client = client;
     }
 
     @Override
     public @Nullable String searchHistory(final String input, final int offset) {
-        final ChatHud chatHud = this.client.inGameHud.getChatHud();
-        if (chatHud == null || input == null || input.isBlank()) {
+        final ChatComponent chat = this.client.gui.hud.getChat();
+        if (input == null || input.isBlank()) {
             return null;
         }
 
         final String inputLowerCase = input.toLowerCase();
-        final ArrayListDeque<String> history = chatHud.getMessageHistory();
+        final ArrayListDeque<String> history = chat.getRecentChat();
         final List<String> matching = history.stream()
                 .filter(s -> s.toLowerCase().contains(inputLowerCase))
                 .distinct()

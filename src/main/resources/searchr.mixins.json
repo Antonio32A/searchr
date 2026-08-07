@@ -1,16 +1,15 @@
 {
   "required": true,
   "package": "dev.cerus.searchr.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
     "ChatScreenMixin",
-    "TextFieldWidgetMixin",
-    "ChatInputSuggestorMixin",
-    "CommandHistoryManagerMixin",
-    "ChatHudMixin",
-    "KeyBindingMixin"
+    "EditBoxMixin",
+    "CommandSuggestionsMixin",
+    "CommandHistoryMixin",
+    "ChatComponentMixin"
   ],
   "injectors": {
-    "defaultRequire": 1
+    "defaultRequire": 0
   }
 }

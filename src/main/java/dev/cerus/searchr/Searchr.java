@@ -5,7 +5,7 @@ import dev.cerus.searchr.config.ModConfig;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.util.ActionResult;
+import net.minecraft.world.InteractionResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,11 +37,11 @@ public class Searchr implements ModInitializer {
         KeyBinds.update(this.config);
         AutoConfig.getConfigHolder(ModConfig.class).registerLoadListener((configHolder, modConfig) -> {
             KeyBinds.update(modConfig);
-            return ActionResult.PASS;
+            return InteractionResult.PASS;
         });
         AutoConfig.getConfigHolder(ModConfig.class).registerSaveListener((configHolder, modConfig) -> {
             KeyBinds.update(modConfig);
-            return ActionResult.PASS;
+            return InteractionResult.PASS;
         });
         KeyBinds.register();
     }
