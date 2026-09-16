@@ -2,10 +2,8 @@ package dev.cerus.searchr.config;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Custom key bind class
@@ -54,12 +52,7 @@ public class SearchrKeyBind extends KeyMapping {
     }
 
     private static boolean hasControlDown() {
-        return InputConstants.isKeyDown(
-                Minecraft.getInstance().getWindow(),
-                GLFW.GLFW_KEY_LEFT_CONTROL
-        ) || InputConstants.isKeyDown(
-                Minecraft.getInstance().getWindow(),
-                GLFW.GLFW_KEY_RIGHT_CONTROL
-        );
+        return InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)
+                || InputConstants.isKeyDown(InputConstants.KEY_RCONTROL);
     }
 }

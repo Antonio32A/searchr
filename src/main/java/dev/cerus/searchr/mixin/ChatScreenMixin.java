@@ -1,5 +1,6 @@
 package dev.cerus.searchr.mixin;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.cerus.searchr.Searchr;
 import dev.cerus.searchr.config.KeyBinds;
 import dev.cerus.searchr.config.ModConfig;
@@ -14,7 +15,6 @@ import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -65,7 +65,7 @@ public class ChatScreenMixin extends Screen implements Searchable {
             this.disableSearch();
             this.input.setValue("");
             ci.setReturnValue(true);
-        } else if ((keyCode == GLFW.GLFW_KEY_TAB || keyCode == GLFW.GLFW_KEY_ENTER) && this.isSearchEnabled()) {
+        } else if ((keyCode == InputConstants.KEY_TAB || keyCode == InputConstants.KEY_RETURN) && this.isSearchEnabled()) {
             // Exist search and keep suggestion or entered search
             this.disableSearch();
             if (this.latestSuggestion != null) {
@@ -78,8 +78,8 @@ public class ChatScreenMixin extends Screen implements Searchable {
 
     private boolean shouldExit(final KeyEvent keyEvent) {
         final int keyCode = keyEvent.key();
-        final boolean ctrlC = this.config.keys.allowCtrlC && keyCode == GLFW.GLFW_KEY_C && keyEvent.hasControlDown();
-        final boolean normalExit = keyCode == GLFW.GLFW_KEY_ESCAPE;
+        final boolean ctrlC = this.config.keys.allowCtrlC && keyCode == InputConstants.KEY_C && keyEvent.hasControlDown();
+        final boolean normalExit = keyCode == InputConstants.KEY_ESCAPE;
         return normalExit || ctrlC;
     }
 

@@ -1,5 +1,6 @@
 package dev.cerus.searchr.mixin;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.cerus.searchr.config.ModConfig;
 import dev.cerus.searchr.interfaces.Configurable;
 import dev.cerus.searchr.interfaces.Searchable;
@@ -10,7 +11,6 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -92,10 +92,10 @@ public abstract class EditBoxMixin extends AbstractWidget implements Searchable,
     public void injectOnKeyPressed(final KeyEvent keyEvent, final CallbackInfoReturnable<Boolean> ci) {
         // Block a bunch of special keys while search is enabled
         int keyCode = keyEvent.key();
-        if (this.isSearchEnabled() && (keyCode == GLFW.GLFW_KEY_LEFT
-                                       || keyCode == GLFW.GLFW_KEY_RIGHT
-                                       || keyCode == GLFW.GLFW_KEY_HOME
-                                       || keyCode == GLFW.GLFW_KEY_END
+        if (this.isSearchEnabled() && (keyCode == InputConstants.KEY_LEFT
+                                       || keyCode == InputConstants.KEY_RIGHT
+                                       || keyCode == InputConstants.KEY_HOME
+                                       || keyCode == InputConstants.KEY_END
                                        || keyEvent.isSelectAll()
                                        || keyEvent.isPaste())) {
             ci.setReturnValue(true);
